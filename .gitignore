@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.scratch/
+public/audio/
+public/models/
+deliver/
+shots/
+*.log
+
+# 音频母带 WAV 体积较大，运行时导出在 assets/audio/export/（OGG/MP3），可由 source/ 脚本重新生成
+assets/audio/bgm/*.wav
+assets/audio/sfx/*.wav

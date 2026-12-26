@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0e2429" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="一口求生" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <title>一口求生 · One Bite Survival</title>
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="stage">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- 世界坐标投影出来的浮层：伤害标签、飘分、教学提示 -->
+        <div id="fx-layer"></div>
+        <!-- 浮动摇杆 -->
+        <div id="joy-layer">
+          <div id="joy" class="joy hidden">
+            <div class="joy-outer"></div>
+            <div class="joy-inner"></div>
+            <div class="joy-thumb"></div>
+          </div>
+        </div>
+        <!-- 受击红色渐晕 -->
+        <div id="vignette"></div>
+        <!-- 最后 10 秒暖色暗角 -->
+        <div id="warm-vignette"></div>
+
+        <!-- 局内 HUD -->
+        <div id="hud" class="hidden">
+          <div class="hud-top">
+            <div class="hud-left">
+              <div class="score" id="hud-score">0</div>
+              <div class="combo-line">
+                <span id="hud-combo">连击 0</span>
+                <span class="mult" id="hud-mult">×1.0</span>
+              </div>
+              <div class="flavor-line">
+                <span id="hud-flavor">口味 0/4</span>
+                <span class="dodge-dots" id="hud-dots"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="hud-timer" id="hud-timer">
+              <svg class="timer-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="26" r="17" fill="none" stroke="currentColor" stroke-width="4" />
+                <path d="M24 16v10l7 4M18 6h12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              </svg>
+              <span id="hud-time">60.0</span>
+            </div>
+            <div class="hud-right">
+              <div class="hearts" id="hud-hearts">
+                <svg class="heart" viewBox="0 0 44 44" aria-hidden="true">
+                  <path d="M22 38 Q2 25 4 14 Q6 5 15 5 Q20 5 22 11 Q24 5 29 5 Q38 5 40 14 Q42 25 22 38Z" />
+                </svg>
+                <svg class="heart" viewBox="0 0 44 44" aria-hidden="true">
+                  <path d="M22 38 Q2 25 4 14 Q6 5 15 5 Q20 5 22 11 Q24 5 29 5 Q38 5 40 14 Q42 25 22 38Z" />
+                </svg>
+                <svg class="heart" viewBox="0 0 44 44" aria-hidden="true">
+                  <path d="M22 38 Q2 25 4 14 Q6 5 15 5 Q20 5 22 11 Q24 5 29 5 Q38 5 40 14 Q42 25 22 38Z" />
+                </svg>
+              </div>
+              <button id="btn-pause" class="icon-btn" aria-label="暂停">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <rect x="11" y="8" width="8" height="28" rx="4" />
+                  <rect x="25" y="8" width="8" height="28" rx="4" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hud-bottom">
+            <div class="cd" id="cd-dash">
+              <div class="cd-ring">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <path d="M25 4 L9 25 H20 L16 40 L35 18 H24 L28 4Z" />
+                </svg>
+                <div class="cd-mask"></div>
+              </div>
+              <div class="cd-label">冲刺</div>
+            </div>
+            <div class="cd" id="cd-jump">
+              <div class="cd-ring">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <path d="M22 38 V16 M12 26 L22 14 L32 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M8 36 Q4 26 10 22 M36 36 Q40 26 34 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                </svg>
+                <div class="cd-mask"></div>
+              </div>
+              <div class="cd-label">扑跃</div>
+            </div>
+            <div class="hud-bottom-hint" id="hud-hint">拖动奔跑 · 推外圈冲刺 · 轻点扑跃</div>
+          </div>
+        </div>
+
+        <!-- 开始界面 -->
+        <div id="screen-start" class="screen screen-start">
+          <div class="start-top">
+            <div class="title-wrap">
+              <div class="title">一口求生</div>
+              <div class="subtitle">ONE BITE SURVIVAL</div>
+              <div class="tagline">60 秒，在老周的刀叉下偷一口晚饭</div>
+            </div>
+          </div>
+          <div class="start-mid">
+            <div class="howto">
+              <div class="howto-row">
+                <div class="howto-ico ico-run"><svg viewBox="0 0 44 44"><path d="M8 22h22M22 12l10 10-10 10" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div><b>按住拖动</b><span>奔跑，碰到食物就吃掉</span></div>
+              </div>
+              <div class="howto-row">
+                <div class="howto-ico ico-dash"><svg viewBox="0 0 44 44"><path d="M25 4 L9 25 H20 L16 40 L35 18 H24 L28 4Z" fill="currentColor"/></svg></div>
+                <div><b>拖到外圈</b><span>冲刺 22 格，冷却 2.2 秒，没有无敌</span></div>
+              </div>
+              <div class="howto-row">
+                <div class="howto-ico ico-jump"><svg viewBox="0 0 44 44"><path d="M22 38 V16 M12 26 L22 14 L32 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div><b>轻点桌面</b><span>扑跃 18 格，空中 0.25 秒躲快刀，躲不了慢刀</span></div>
+              </div>
+              <div class="howto-rule">
+                <span class="pill pill-slow">红圈 · 慢刀</span><span>跑出圈，别跳</span>
+                <span class="pill pill-fast">橙线 · 快刀</span><span>侧移，或扑跃越过</span>
+              </div>
+            </div>
+            <div class="best-line">最高分 <b id="start-best">0</b></div>
+          </div>
+          <div class="start-bottom">
+            <button id="btn-start" class="btn-primary">开饭！</button>
+            <div class="toggle-row">
+              <button class="toggle on" id="tgl-sfx">音效</button>
+              <button class="toggle on" id="tgl-music">音乐</button>
+              <button class="toggle on" id="tgl-vibe">震动</button>
+            </div>
+            <div class="ios-hint hidden" id="ios-hint">iPhone 可点「分享 → 添加到主屏幕」，像小游戏一样全屏无地址栏游玩</div>
+            <div class="kbd-hint">电脑：WASD/方向键 奔跑 · Shift 冲刺 · 空格 扑跃 · Esc 暂停</div>
+          </div>
+        </div>
+
+        <!-- 暂停界面 -->
+        <div id="screen-pause" class="screen screen-pause hidden">
+          <div class="panel">
+            <div class="panel-title">暂停</div>
+            <div class="pause-toggles">
+              <button class="toggle on" id="tgl-sfx2">音效</button>
+              <button class="toggle on" id="tgl-music2">音乐</button>
+              <button class="toggle on" id="tgl-vibe2">震动</button>
+            </div>
+            <button id="btn-resume" class="btn-primary">继续</button>
+            <button id="btn-restart" class="btn-secondary">重新开始</button>
+            <button id="btn-fullscreen" class="btn-ghost hidden">退出全屏</button>
+            <button id="btn-home" class="btn-ghost">返回主页</button>
+          </div>
+        </div>
+
+        <!-- 结算界面 -->
+        <div id="screen-result" class="screen screen-result hidden">
+          <button id="btn-result-home" class="btn-small-top">‹ 主页</button>
+          <div class="result-head">
+            <div class="result-title" id="result-title">撑到收桌！</div>
+            <div class="result-badge hidden" id="result-badge">新纪录！</div>
+          </div>
+          <div class="result-score-wrap">
+            <div class="result-score" id="result-score">0</div>
+            <div class="result-best">最佳：<b id="result-best">0</b></div>
+            <div class="result-diff" id="result-diff"></div>
+          </div>
+          <div class="result-card">
+            <div class="breakdown">
+              <div class="row"><span>食物分</span><b id="rb-food">0</b></div>
+              <div class="row"><span>闪避奖励</span><b id="rb-dodge">0</b></div>
+              <div class="row"><span>吃遍 4 种</span><b id="rb-all">0</b></div>
+              <div class="row"><span>收桌奖励</span><b id="rb-table">0</b></div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat"><span>本局时长</span><b id="rs-time">0s</b></div>
+              <div class="stat"><span>吃掉食物</span><b id="rs-eaten">0</b></div>
+              <div class="stat"><span>口味种类</span><b id="rs-flavors">0/4</b></div>
+              <div class="stat"><span>最高连击</span><b id="rs-combo">0</b></div>
+              <div class="stat"><span>被击中</span><b id="rs-hits">0</b></div>
+              <div class="stat"><span>干净躲避</span><b id="rs-dodges">0</b></div>
+              <div class="stat"><span>扑跃越刀</span><b id="rs-jumpovers">0</b></div>
+              <div class="stat"><span>冲刺次数</span><b id="rs-dashes">0</b></div>
+            </div>
+          </div>
+          <div class="result-bottom">
+            <button id="btn-again" class="btn-primary">再来一局</button>
+          </div>
+        </div>
+
+        <!-- 加载遮罩 -->
+        <div id="loading" class="loading">正在摆好碗筷…</div>
+      </div>
+      <!-- 横屏引导（手机横屏时显示，转回竖屏自动消失） -->
+      <div id="rotate-overlay" class="rotate-overlay hidden" role="alertdialog" aria-label="请竖屏游玩">
+        <div class="rotate-inner">
+          <div class="rotate-phone" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <rect x="40" y="14" width="40" height="76" rx="9" fill="none" stroke="currentColor" stroke-width="6" />
+              <circle cx="60" cy="80" r="4" fill="currentColor" />
+              <path d="M92 46 A34 34 0 0 1 92 74" fill="none" stroke="#70e0cb" stroke-width="6" stroke-linecap="round" />
+              <path d="M92 40 L92 48 L84 46" fill="none" stroke="#70e0cb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="rotate-title">请竖屏游玩</div>
+          <div class="rotate-sub">把手机转回竖屏，单手就能开饭</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

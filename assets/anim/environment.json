@@ -1,0 +1,58 @@
+{
+  "env_table": {
+    "triangles": 368,
+    "centerCm": [
+      0,
+      0,
+      0
+    ]
+  },
+  "env_mat": {
+    "triangles": 160,
+    "centerCm": [
+      0,
+      0,
+      0
+    ]
+  },
+  "env_plate": {
+    "triangles": 592,
+    "centerCm": [
+      -54.5,
+      0,
+      -46.4
+    ]
+  },
+  "env_glass": {
+    "triangles": 272,
+    "centerCm": [
+      50.6,
+      0,
+      -44.1
+    ]
+  },
+  "env_napkin": {
+    "triangles": 92,
+    "centerCm": [
+      -48,
+      0,
+      48.6
+    ]
+  },
+  "env_salt": {
+    "triangles": 168,
+    "centerCm": [
+      47,
+      0,
+      47
+    ]
+  },
+  "env_kitchen": {
+    "triangles": 1484,
+    "centerCm": [
+      0,
+      0,
+      0
+    ]
+  }
+}

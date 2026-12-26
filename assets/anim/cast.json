@@ -1,0 +1,611 @@
+{
+  "version": "0.3",
+  "unitsPerMeter": 100,
+  "strikeDepthCm": {
+    "fork": {
+      "near": 26,
+      "mid": 47,
+      "far": 70
+    },
+    "cleaver": {
+      "near": 26,
+      "mid": 42,
+      "far": 69
+    }
+  },
+  "attachments": {
+    "prp_cleaver": {
+      "joint": "grip.R",
+      "contact": "edge",
+      "sampleTargetCm": [
+        0,
+        0,
+        42
+      ]
+    },
+    "prp_fork": {
+      "joint": "grip.L",
+      "contact": "tip",
+      "sampleTargetCm": [
+        0,
+        0,
+        47
+      ]
+    }
+  },
+  "attacks": {
+    "fork": {
+      "windupTotal": [
+        0.75,
+        0.68,
+        0.62,
+        0.55
+      ],
+      "strike": 0.06,
+      "anchor": [
+        64,
+        0
+      ],
+      "radius": 7
+    },
+    "cleaver": {
+      "windupTotal": [
+        1.4,
+        1.3,
+        1.2,
+        1.1
+      ],
+      "strike": 0.1,
+      "radius": 28
+    }
+  },
+  "jump": {
+    "clips": [
+      "bird_jump_up",
+      "bird_air",
+      "bird_land"
+    ],
+    "fastImmuneSeconds": [
+      0.05,
+      0.3
+    ]
+  },
+  "foodModels": {
+    "crumb": "food_bread",
+    "biscuit": "food_cookie",
+    "rice": "food_rice",
+    "golden": "food_cake",
+    "cheese": "food_cheese",
+    "jam": "food_jam"
+  },
+  "clips": {
+    "bird_idle": {
+      "seconds": 1.6,
+      "loop": true,
+      "bones": [
+        "body",
+        "crest",
+        "eye.L",
+        "eye.R",
+        "foot.L",
+        "foot.R",
+        "head",
+        "tail",
+        "thigh.L",
+        "thigh.R",
+        "wing.L",
+        "wing.R",
+        "wing_tip.L",
+        "wing_tip.R"
+      ]
+    },
+    "bird_run": {
+      "seconds": 0.32,
+      "loop": true,
+      "bones": [
+        "body",
+        "crest",
+        "eye.L",
+        "eye.R",
+        "foot.L",
+        "foot.R",
+        "head",
+        "tail",
+        "thigh.L",
+        "thigh.R",
+        "wing.L",
+        "wing.R",
+        "wing_tip.L",
+        "wing_tip.R"
+      ]
+    },
+    "bird_dash": {
+      "seconds": 0.18,
+      "loop": false,
+      "bones": [
+        "body",
+        "crest",
+        "eye.L",
+        "eye.R",
+        "foot.L",
+        "foot.R",
+        "head",
+        "tail",
+        "thigh.L",
+        "thigh.R",
+        "wing.L",
+        "wing.R",
+        "wing_tip.L",
+        "wing_tip.R"
+      ]
+    },
+    "bird_jump_up": {
+      "seconds": 0.05,
+      "loop": false,
+      "bones": [
+        "body",
+        "crest",
+        "eye.L",
+        "eye.R",
+        "foot.L",
+        "foot.R",
+        "head",
+        "tail",
+        "thigh.L",
+        "thigh.R",
+        "wing.L",
+        "wing.R",
+        "wing_tip.L",
+        "wing_tip.R"
+      ]
+    },
+    "bird_air": {
+      "seconds": 0.25,
+      "loop": false,
+      "bones": [
+        "body",
+        "crest",
+        "eye.L",
+        "eye.R",
+        "foot.L",
+        "foot.R",
+        "head",
+        "tail",
+        "thigh.L",
+        "thigh.R",
+        "wing.L",
+        "wing.R",
+        "wing_tip.L",
+        "wing_tip.R"
+      ]
+    },
+    "bird_land": {
+      "seconds": 0.05,
+      "loop": false,
+      "bones": [
+        "body",
+        "crest",
+        "eye.L",
+        "eye.R",
+        "foot.L",
+        "foot.R",
+        "head",
+        "tail",
+        "thigh.L",
+        "thigh.R",
+        "wing.L",
+        "wing.R",
+        "wing_tip.L",
+        "wing_tip.R"
+      ]
+    },
+    "bird_peck": {
+      "seconds": 0.15,
+      "loop": false,
+      "bones": [
+        "beak",
+        "head"
+      ]
+    },
+    "bird_hit": {
+      "seconds": 0.28,
+      "loop": false,
+      "bones": [
+        "body",
+        "crest",
+        "eye.L",
+        "eye.R",
+        "foot.L",
+        "foot.R",
+        "head",
+        "tail",
+        "thigh.L",
+        "thigh.R",
+        "wing.L",
+        "wing.R",
+        "wing_tip.L",
+        "wing_tip.R"
+      ]
+    },
+    "bird_end": {
+      "seconds": 0.42,
+      "loop": false,
+      "bones": [
+        "body",
+        "crest",
+        "eye.L",
+        "eye.R",
+        "foot.L",
+        "foot.R",
+        "head",
+        "tail",
+        "thigh.L",
+        "thigh.R",
+        "wing.L",
+        "wing.R",
+        "wing_tip.L",
+        "wing_tip.R"
+      ]
+    },
+    "zhou_idle": {
+      "seconds": 2.0,
+      "loop": true,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "fork_windup": {
+      "seconds": 0.69,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "fork_strike_near": {
+      "seconds": 0.06,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "fork_recover_near": {
+      "seconds": 0.21,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "fork_strike": {
+      "seconds": 0.06,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "fork_recover": {
+      "seconds": 0.21,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "fork_strike_far": {
+      "seconds": 0.06,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "fork_recover_far": {
+      "seconds": 0.21,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "cleaver_windup": {
+      "seconds": 1.3,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "cleaver_strike_near": {
+      "seconds": 0.1,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "cleaver_recover_near": {
+      "seconds": 0.31,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "cleaver_strike": {
+      "seconds": 0.1,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "cleaver_recover": {
+      "seconds": 0.31,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "cleaver_strike_far": {
+      "seconds": 0.1,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "cleaver_recover_far": {
+      "seconds": 0.31,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    },
+    "zhou_react": {
+      "seconds": 0.34,
+      "loop": false,
+      "bones": [
+        "head",
+        "jaw"
+      ]
+    },
+    "zhou_put_away": {
+      "seconds": 0.68,
+      "loop": false,
+      "bones": [
+        "brow.L",
+        "brow.R",
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "eye.L",
+        "eye.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "jaw",
+        "spine",
+        "upper_arm.L",
+        "upper_arm.R"
+      ]
+    }
+  }
+}

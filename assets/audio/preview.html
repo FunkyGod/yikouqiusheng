@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《一口求生》音频试听台</title>
+<style>
+  :root { --bg:#14191d; --card:#1e262c; --line:#2f3b44; --txt:#e8eef2; --dim:#93a4b0; --acc:#2ec4b6; --acc2:#ffb703; --red:#e63946; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; font-size:14px; line-height:1.5; }
+  header { padding:18px 20px 10px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0 0 4px; font-size:20px; }
+  header p { margin:0; color:var(--dim); font-size:13px; }
+  main { max-width:1180px; margin:0 auto; padding:16px 18px 60px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0; }
+  h2 { margin:0 0 10px; font-size:16px; color:var(--acc); }
+  h3 { margin:14px 0 6px; font-size:14px; color:var(--txt); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button { background:#28343c; color:var(--txt); border:1px solid #3a4a55; border-radius:7px; padding:7px 12px; cursor:pointer; font-size:13px; }
+  button:hover { border-color:var(--acc); }
+  button.primary { background:var(--acc); color:#062a28; border-color:var(--acc); font-weight:700; }
+  button.warn { background:#5a2a2a; border-color:#8a3a3a; }
+  button.active { outline:2px solid var(--acc2); }
+  .muted { color:var(--dim); font-size:12px; }
+  .progress { height:8px; background:#0e1316; border-radius:4px; overflow:hidden; margin:10px 0 6px; position:relative; }
+  .progress > div { height:100%; width:0%; background:linear-gradient(90deg,#2ec4b6,#ffb703); }
+  .markers { position:relative; height:16px; font-size:11px; color:var(--dim); }
+  .markers span { position:absolute; transform:translateX(-50%); }
+  .phase-badge { display:inline-block; padding:2px 9px; border-radius:20px; background:#0e1316; border:1px solid var(--line); font-size:12px; }
+  .layers { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+  .layer { background:#141a1f; border:1px solid var(--line); border-radius:8px; padding:8px 10px; min-width:150px; }
+  .layer b { display:block; font-size:12px; margin-bottom:4px; }
+  .layer input[type=range] { width:120px; }
+  .tracks { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; }
+  .track { background:#141a1f; border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .track b { font-size:13px; }
+  .track .meta { color:var(--dim); font-size:12px; margin:2px 0 8px; }
+  .cat-title { margin:16px 0 6px; font-size:13px; color:var(--acc2); border-left:3px solid var(--acc2); padding-left:7px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:8px; }
+  .sfx { background:#141a1f; border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; position:relative; }
+  .sfx:hover { border-color:var(--acc); }
+  .sfx .nm { font-weight:600; font-size:13px; }
+  .sfx .ev { color:var(--acc); font-size:11px; font-family:Consolas,monospace; }
+  .sfx .info { color:var(--dim); font-size:11px; margin-top:3px; }
+  .sfx .pri { position:absolute; top:7px; right:8px; font-size:10px; padding:1px 6px; border-radius:10px; background:#0e1316; border:1px solid var(--line); }
+  .pri.critical { color:#ff6b6b; border-color:#7a3030; }
+  .pri.important { color:#ffd166; }
+  .pri.secondary { color:#8ecae6; }
+  .pri.ui { color:#b8c4cc; }
+  .sfx.playing { outline:2px solid var(--acc); }
+  label { font-size:12px; color:var(--dim); }
+  input[type=range] { vertical-align:middle; }
+  .kbd { font-family:Consolas,monospace; background:#0e1316; padding:1px 5px; border-radius:4px; font-size:11px; }
+  .flexwrap { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>《一口求生》音频试听台</h1>
+  <p>BGM 8 首（含 4 条 60s 分层 stem）· SFX 55 个 · 本页数据由 audio-manifest.json 生成，请与 <span class="kbd">export/</span> 保持同目录层级打开。建议佩戴耳机，先听「局内 BGM 60 秒模拟」与「快/慢刀预警」。</p>
+</header>
+<main>
+  <section id="ingame-sec">
+    <h2>1. 局内 BGM · 60 秒四层自适应模拟</h2>
+    <p class="muted">同一首 160 BPM / C 大调 / 40 小节（=60.0s）曲子的 4 条等长 stem：P0 仅 base → P1 加鼓 → P2 加低音 → P3 加紧迫层；58.5s 起为收束小节；慢刀预警时整轨 duck −4 dB。</p>
+    <div class="row">
+      <button class="primary" id="btn-sim">▶ 播放 60 秒模拟（含分层 + 自动 duck 演示）</button>
+      <button id="btn-stop">■ 停止</button>
+      <button id="btn-full">▶ 只听满配 full（60s）</button>
+      <button id="btn-duck">模拟慢刀 duck −4dB（1.2s）</button>
+      <span class="phase-badge" id="phase-badge">未播放</span>
+      <span class="muted" id="time-label">0.0 / 60.0 s</span>
+    </div>
+    <div class="progress"><div id="prog"></div></div>
+    <div class="markers">
+      <span style="left:0%">0s P0</span><span style="left:16.67%">10s P1</span><span style="left:41.67%">25s P2</span>
+      <span style="left:75%">45s P3</span><span style="left:83.33%">50s 倒计时</span><span style="left:97.5%">58.5s 收刀</span><span style="left:100%">60s</span>
+    </div>
+    <div class="layers" id="layers"></div>
+    <p class="muted" id="sim-note">模拟会按时间轴自动开关各层音量（60ms 斜坡），并在 2.2s / 5.2s / 8.0s / 30.0s 等位置示范预警与 duck。也可手动拖动各层滑块试听音色。</p>
+  </section>
+
+  <section>
+    <h2>2. 菜单 / 结算 BGM</h2>
+    <div class="tracks" id="tracks"></div>
+  </section>
+
+  <section>
+    <h2>3. SFX 音效（点击卡片播放；同一时间只播一个试听实例）</h2>
+    <div class="flexwrap" style="margin-bottom:6px">
+      <label>进食连击升调模拟：连击 <input type="range" id="combo" min="0" max="20" step="1" value="0"> <b id="combo-label">0（+0 半音）</b></label>
+      <label>总音量 <input type="range" id="vol" min="0" max="100" value="85"></label>
+      <span class="muted">红色 = critical（预警/命中/计时），黄色 = important，蓝色 = secondary，灰色 = UI</span>
+    </div>
+    <div id="sfx-root"></div>
+  </section>
+</main>
+<script>
+const DATA = {"sfx": [{"id": "slow_windup_p0", "event": "attack.slow.windup", "name": "慢刀起手（P0 1.40s）", "category": "attack_warning", "priority": "critical", "trigger": "慢刀起手帧（前摇开始），P0 阶段（0–10s）使用；同时触发 BGM duck -4dB", "notes": "低沉持续“嗡——”：98→147Hz 锯齿谐波（低通 260→1500Hz 逐渐打开）+ 次谐波 + 6→13Hz 颤音 + 随内圈收缩增强的风压噪声；起音 30ms、收尾 30ms，音高全程上升对应红圈内圈收缩", "ogg": "export/sfx/slow_windup_p0.ogg", "dur": 1.4, "pitch": "none", "peak": -3.0, "mom": -14.62, "tier": null, "phase": "P0", "remaining": null}, {"id": "slow_windup_p1", "event": "attack.slow.windup", "name": "慢刀起手（P1 1.30s）", "category": "attack_warning", "priority": "critical", "trigger": "慢刀起手帧，P1 阶段（10–25s）使用；BGM duck -4dB", "notes": "同 P0 音色，时长 1.30s（音高上升与内圈收缩同步压缩）", "ogg": "export/sfx/slow_windup_p1.ogg", "dur": 1.3, "pitch": "none", "peak": -3.0, "mom": -14.35, "tier": null, "phase": "P1", "remaining": null}, {"id": "slow_windup_p2", "event": "attack.slow.windup", "name": "慢刀起手（P2 1.20s）", "category": "attack_warning", "priority": "critical", "trigger": "慢刀起手帧，P2 阶段（25–45s）使用；BGM duck -4dB", "notes": "同 P0 音色，时长 1.20s", "ogg": "export/sfx/slow_windup_p2.ogg", "dur": 1.2, "pitch": "none", "peak": -3.0, "mom": -13.61, "tier": null, "phase": "P2", "remaining": null}, {"id": "slow_windup_p3", "event": "attack.slow.windup", "name": "慢刀起手（P3 1.10s）", "category": "attack_warning", "priority": "critical", "trigger": "慢刀起手帧，P3 阶段（45–58.5s）使用；BGM duck -4dB", "notes": "同 P0 音色，时长 1.10s", "ogg": "export/sfx/slow_windup_p3.ogg", "dur": 1.1, "pitch": "none", "peak": -3.0, "mom": -13.86, "tier": null, "phase": "P3", "remaining": null}, {"id": "fast_windup", "event": "attack.fast.windup", "name": "快刀起手“叮！”", "category": "attack_warning", "priority": "critical", "trigger": "快刀起手帧（前摇开始），任何阶段使用；双刀合击时在合击开始 +0.40s 播放；BGM duck -2dB", "notes": "短促高频金属“叮！”：C7 2093Hz 非谐金属泛音（2.76/4.07/5.40 倍）+ 低八度 C6 垫底 + 2.5ms 敲击瞬态 + 0.07s 高频“嘶”；主体约 0.08s，总长 0.16s；与慢刀“嗡”在音高（2kHz vs 100–300Hz）与时长（0.1s vs 1.1–1.4s）上双重区分", "ogg": "export/sfx/fast_windup.ogg", "dur": 0.16, "pitch": "none", "peak": -1.0, "mom": -16.32, "tier": null, "phase": null, "remaining": null}, {"id": "dual_windup", "event": "attack.dual.windup", "name": "双刀合击起手", "category": "attack_warning", "priority": "critical", "trigger": "双刀合击起手帧（慢刀 0.0s 与快刀 0.40s 同起）；替代本次的 slow_windup，快刀起手仍单独播 fast_windup；BGM duck -4dB", "notes": "90→160Hz 上升低频嗡鸣（含 7→16Hz 颤音与风压噪声）+ 开头一次高频金属“叮”作为合击信号（第二声“叮”由程序在 +0.40s 单独播 fast_windup 完成）+ 渐强小鼓滚奏；总长 0.95s", "ogg": "export/sfx/dual_windup.ogg", "dur": 0.95, "pitch": "none", "peak": -2.0, "mom": -16.34, "tier": null, "phase": null, "remaining": null}, {"id": "slow_swing", "event": "attack.slow.swing", "name": "慢刀挥击（风声）", "category": "attack_action", "priority": "critical", "trigger": "慢刀落刀前约 0.12s（= 起手 + 前摇 − 0.12s）；紧接着落刀帧播 impact.miss 或 hit.slow", "notes": "菜刀劈下的沉重风声：带通噪声 300→880→180Hz 扫频 + 低频气压 + 尾部 75→55Hz 闷震；0.26s，峰值 -6dBFS（让位给落刀重音）", "ogg": "export/sfx/slow_swing.ogg", "dur": 0.26, "pitch": "none", "peak": -6.0, "mom": -23.97, "tier": null, "phase": null, "remaining": null}, {"id": "fast_swing", "event": "attack.fast.swing", "name": "快刀挥击（金属寒光）", "category": "attack_action", "priority": "important", "trigger": "快刀落刀前约 0.06s；紧接着落刀帧播 impact.miss 或 hit.fast", "notes": "餐叉刺出的尖锐“唰”：高频扫频噪声 1600→5200→3000Hz + 3.3/4.7kHz 短金属余音；0.12s，峰值 -6dBFS", "ogg": "export/sfx/fast_swing.ogg", "dur": 0.12, "pitch": "none", "peak": -6.0, "mom": -26.86, "tier": null, "phase": null, "remaining": null}, {"id": "slow_impact_miss", "event": "attack.slow.impact.miss", "name": "慢刀落空“咚”", "category": "attack_action", "priority": "critical", "trigger": "慢刀落刀帧判定未命中（落空）时播放；命中时改播 hit.slow（二者互斥）", "notes": "沉重“咚”：115→42Hz 低频冲击（τ=0.18s）+ 木桌敲击（186/342Hz）+ 桌面共振余韵 + 灰尘木屑细响；0.68s", "ogg": "export/sfx/slow_impact_miss.ogg", "dur": 0.68, "pitch": "none", "peak": -1.0, "mom": -18.13, "tier": null, "phase": null, "remaining": null}, {"id": "fast_impact_miss", "event": "attack.fast.impact.miss", "name": "快刀落空“笃”", "category": "attack_action", "priority": "critical", "trigger": "快刀落刀帧判定未命中（落空）时播放；命中时改播 hit.fast（二者互斥）", "notes": "短促“笃”：330→450Hz 木面敲击 + 1.76kHz 餐叉非谐金属余音（轻微拍频）+ 桌面小尘；0.34s", "ogg": "export/sfx/fast_impact_miss.ogg", "dur": 0.34, "pitch": "none", "peak": -1.5, "mom": -21.03, "tier": null, "phase": null, "remaining": null}, {"id": "dual_clash", "event": "attack.dual.clash", "name": "双刀合击落刀重音", "category": "attack_action", "priority": "critical", "trigger": "双刀合击的第二刀落刀帧（较晚的那一刀）；两刀各自的 impact.miss / hit 照常播放，本音作为合击重音叠加", "notes": "重“咚”+ 金属“锵”（780/1310/2110/3330Hz）+ 高频钟琴 C7 重音；0.60s", "ogg": "export/sfx/dual_clash.ogg", "dur": 0.6, "pitch": "none", "peak": -1.0, "mom": -17.47, "tier": null, "phase": null, "remaining": null}, {"id": "hit_fast", "event": "hit.fast", "name": "快刀命中", "category": "hit", "priority": "critical", "trigger": "快刀落刀帧判定命中时播放（替代 fast_impact_miss）", "notes": "“噗”气声 + 140→50Hz 低音撞击 + 小鸟“啾！”（2300→820Hz 下滑）+ 羽毛扑腾（1.3–5.2kHz 调幅噪声）；0.52s；卡通无血腥", "ogg": "export/sfx/hit_fast.ogg", "dur": 0.52, "pitch": "none", "peak": -1.0, "mom": -16.87, "tier": null, "phase": null, "remaining": null}, {"id": "hit_slow", "event": "hit.slow", "name": "慢刀命中", "category": "hit", "priority": "critical", "trigger": "慢刀落刀帧判定命中时播放（替代 slow_impact_miss）", "notes": "更重的“咚”（110→36Hz）+ 拍击声 + 小鸟“啾”（2000→650Hz）+ 羽毛炸开 + 两颗小星星“叮铃”；0.62s；卡通无血腥", "ogg": "export/sfx/hit_slow.ogg", "dur": 0.62, "pitch": "none", "peak": -1.0, "mom": -15.57, "tier": null, "phase": null, "remaining": null}, {"id": "heart_lost", "event": "heart.lost", "name": "掉心碎裂", "category": "hit", "priority": "important", "trigger": "命中音之后 +100ms 播放（每次扣心都播）；与 hit.* 叠加", "notes": "玻璃碎裂小叮（2900/3700/5200/2350Hz 错落短音）+ 下行小三度 G5→E5 钟琴；0.42s", "ogg": "export/sfx/heart_lost.ogg", "dur": 0.42, "pitch": "none", "peak": -4.0, "mom": -16.59, "tier": null, "phase": null, "remaining": null}, {"id": "heart_last_warn", "event": "heart.last_warn", "name": "最后一颗心警告", "category": "hit", "priority": "important", "trigger": "心数从 2 降到 1（进入最后一颗心）时，在命中音之后 +350ms 播放（与 heart_lost 稍错开）；之后每局仅一次", "notes": "两声低沉心跳（88→42Hz，0s 与 0.26s）+ 极轻小二度 E5+F5 紧张颤音；0.75s；不惊吓，只提醒", "ogg": "export/sfx/heart_last_warn.ogg", "dur": 0.75, "pitch": "none", "peak": -5.0, "mom": -19.54, "tier": null, "phase": null, "remaining": null}, {"id": "bird_run_loop", "event": "bird.run", "name": "小鸟奔跑脚步（循环）", "category": "movement", "priority": "secondary", "trigger": "小鸟处于奔跑状态（拖动移动）时循环播放；停止移动 / 冲刺 / 扑跃 / 被击中 / 暂停时淡出停止", "notes": "0.5 秒无缝循环：6 步小碎步（约 12 步/秒）带通噪声 1.7–4.3kHz + 轻脚步低频 + 极轻羽毛底噪；峰值 -13dBFS，游戏内音量建议 0.25–0.35", "ogg": "export/sfx/bird_run_loop.ogg", "dur": 0.5, "pitch": "none", "peak": -13.0, "mom": -30.17, "tier": null, "phase": null, "remaining": null}, {"id": "bird_dash", "event": "bird.dash", "name": "冲刺“嗖”", "category": "movement", "priority": "important", "trigger": "冲刺触发帧（推外圈达到阈值）", "notes": "短促“嗖”：扫频噪声 480→4400→2800Hz + 卡通 zip 音 540→1900Hz + 起跑翅膀“扑”；0.34s", "ogg": "export/sfx/bird_dash.ogg", "dur": 0.34, "pitch": "none", "peak": -3.0, "mom": -19.9, "tier": null, "phase": null, "remaining": null}, {"id": "bird_jump", "event": "bird.jump", "name": "扑跃起跳“扑”", "category": "movement", "priority": "important", "trigger": "轻点触发扑跃的起跳帧", "notes": "翅膀“扑”两下（380–2300Hz 噪声脉冲，0s 与 0.065s）+ 轻快上滑 boing 380→780Hz；0.26s", "ogg": "export/sfx/bird_jump.ogg", "dur": 0.26, "pitch": "none", "peak": -3.5, "mom": -20.74, "tier": null, "phase": null, "remaining": null}, {"id": "bird_land", "event": "bird.land", "name": "扑跃落地“哒”", "category": "movement", "priority": "secondary", "trigger": "扑跃落地帧（含落地前被击中取消时可选播放）", "notes": "轻“哒”：185→105Hz 短触地 + 小烟尘噪声 0.7–3.2kHz；0.18s", "ogg": "export/sfx/bird_land.ogg", "dur": 0.18, "pitch": "none", "peak": -8.0, "mom": -27.7, "tier": null, "phase": null, "remaining": null}, {"id": "bird_jump_over_fast", "event": "bird.jump_over_fast", "name": "扑跃越过快刀", "category": "movement", "priority": "important", "trigger": "扑跃空中免疫快刀判定成功帧（叉子从鸟身下穿过）；与“越过！”UI 同步", "notes": "翅膀“扑” + 清脆两连“叮”C7→E7 + 高音 G7 尾音；0.42s", "ogg": "export/sfx/bird_jump_over_fast.ogg", "dur": 0.42, "pitch": "none", "peak": -3.5, "mom": -14.24, "tier": null, "phase": null, "remaining": null}, {"id": "cooldown_deny", "event": "cooldown.deny", "name": "身法冷却中尝试", "category": "movement", "priority": "secondary", "trigger": "冲刺或扑跃处于冷却时再次尝试触发（外圈/轻点被拒）", "notes": "很轻的闷“嗒”：250Hz 短脉冲 + 低通噪声 0.7–2.2kHz；0.12s，峰值 -12dBFS", "ogg": "export/sfx/cooldown_deny.ogg", "dur": 0.12, "pitch": "none", "peak": -12.0, "mom": -32.43, "tier": null, "phase": null, "remaining": null}, {"id": "eat_crumb", "event": "eat.crumb", "name": "面包屑“咔嚓”", "category": "eat", "priority": "important", "trigger": "吃到面包屑的啄食帧；普通食物音按连击升调（每 2 连击 +1 半音，上限 +6）", "notes": "清脆“咔嚓”：3 个高频噪声脉冲（2.3–7.8kHz）+ 1kHz 啄食短音；0.17s；基准音高 C6 1046Hz", "ogg": "export/sfx/eat_crumb.ogg", "dur": 0.17, "pitch": "combo: +1 semitone per 2 combo, cap +6", "peak": -3.5, "mom": -21.69, "tier": null, "phase": null, "remaining": null}, {"id": "eat_biscuit", "event": "eat.biscuit", "name": "饼干屑“咔嚓”", "category": "eat", "priority": "important", "trigger": "吃到饼干屑的啄食帧；按连击升调（同上）", "notes": "更厚实的“咔嚓”：4 个噪声脉冲（1.4–5.6kHz）+ 392Hz 实体感；0.20s", "ogg": "export/sfx/eat_biscuit.ogg", "dur": 0.2, "pitch": "combo: +1 semitone per 2 combo, cap +6", "peak": -3.5, "mom": -23.24, "tier": null, "phase": null, "remaining": null}, {"id": "eat_rice", "event": "eat.rice", "name": "米粒软“啵”", "category": "eat", "priority": "important", "trigger": "吃到米粒的啄食帧；按连击升调（同上）", "notes": "软糯轻“啵”：880→1280→1100Hz 短滑音 + 3–7kHz 轻啄声；0.17s", "ogg": "export/sfx/eat_rice.ogg", "dur": 0.17, "pitch": "combo: +1 semitone per 2 combo, cap +6", "peak": -4.0, "mom": -21.0, "tier": null, "phase": null, "remaining": null}, {"id": "eat_cheese", "event": "eat.cheese", "name": "芝士粒“咚”", "category": "eat", "priority": "important", "trigger": "吃到芝士粒的啄食帧（P1 完整版食物）；不随连击变调", "notes": "Q 弹“咚”：260→120Hz 低弹 + 320→640→520Hz boing + 轻 pop；0.32s", "ogg": "export/sfx/eat_cheese.ogg", "dur": 0.32, "pitch": "none", "peak": -3.5, "mom": -18.04, "tier": null, "phase": null, "remaining": null}, {"id": "eat_jam", "event": "eat.jam", "name": "草莓酱滴“啵”", "category": "eat", "priority": "important", "trigger": "吃到草莓酱滴的啄食帧（P1 完整版食物）；不随连击变调", "notes": "“啵”泡泡破：300→1050→520Hz 滑音 + G6 钟琴共振 + 第二小泡 + 果冻气泡细响；0.34s", "ogg": "export/sfx/eat_jam.ogg", "dur": 0.34, "pitch": "none", "peak": -3.5, "mom": -18.57, "tier": null, "phase": null, "remaining": null}, {"id": "eat_golden", "event": "eat.golden", "name": "金蛋糕“叮铃”", "category": "eat", "priority": "important", "trigger": "吃到金黄蛋糕屑的啄食帧；不随连击变调", "notes": "“叮铃”上行钟琴琶音 C7-E7-G7-C8 + 暖垫底 C 大调 + 高频星屑闪光 + 高音点缀；0.85s", "ogg": "export/sfx/eat_golden.ogg", "dur": 0.85, "pitch": "none", "peak": -2.5, "mom": -11.27, "tier": null, "phase": null, "remaining": null}, {"id": "new_flavor_ding", "event": "eat.new_flavor", "name": "新口味短“叮”", "category": "eat", "priority": "important", "trigger": "吃到本局第一次出现的口味时，在食物音之后 +60ms 叠加", "notes": "E7+G7 双音 + C8 上行 + 轻扫频闪光；0.45s", "ogg": "export/sfx/new_flavor_ding.ogg", "dur": 0.45, "pitch": "none", "peak": -5.0, "mom": -16.37, "tier": null, "phase": null, "remaining": null}, {"id": "combo_up_1", "event": "combo.up", "name": "连击 5 三连音", "category": "eat", "priority": "important", "trigger": "连击数达到 5 时（tier=1）；与“×1.5”横幅同步", "notes": "上行三连音 C6-E6-G6（木琴+钟琴）+ 轻扫频；0.42s", "ogg": "export/sfx/combo_up_1.ogg", "dur": 0.42, "pitch": "none", "peak": -4.0, "mom": -14.38, "tier": 1, "phase": null, "remaining": null}, {"id": "combo_up_2", "event": "combo.up", "name": "连击 10 三连音", "category": "eat", "priority": "important", "trigger": "连击数达到 10 时（tier=2）；与“×2.0”横幅同步", "notes": "上行三连音 E6-G6-C7（木琴+钟琴）+ 轻扫频；0.42s", "ogg": "export/sfx/combo_up_2.ogg", "dur": 0.42, "pitch": "none", "peak": -4.0, "mom": -14.89, "tier": 2, "phase": null, "remaining": null}, {"id": "combo_up_3", "event": "combo.up", "name": "连击 15 三连音", "category": "eat", "priority": "important", "trigger": "连击数达到 15 时（tier=3）；与“×2.5”横幅同步", "notes": "上行三连音 G6-C7-E7（木琴+钟琴）+ 轻扫频；0.42s", "ogg": "export/sfx/combo_up_3.ogg", "dur": 0.42, "pitch": "none", "peak": -4.0, "mom": -13.9, "tier": 3, "phase": null, "remaining": null}, {"id": "all_flavors", "event": "flavors.all", "name": "吃齐全部口味琶音", "category": "eat", "priority": "important", "trigger": "本局吃齐全部口味（MVP 4/4 或完整版 6/6）时立即播放；与“吃遍全部！+奖励”横幅同步", "notes": "C 大调七音上行琶音 C6-E6-G6-C7-E7-G7-C8（钟琴+木琴）+ 暖垫 + 星屑 + 轻镲；1.05s", "ogg": "export/sfx/all_flavors.ogg", "dur": 1.05, "pitch": "none", "peak": -2.5, "mom": -10.9, "tier": null, "phase": null, "remaining": null}, {"id": "golden_spawn", "event": "golden.spawn", "name": "金蛋糕落地“叮”", "category": "eat", "priority": "important", "trigger": "金黄蛋糕屑落地帧（食物可吃瞬间）；从出现起 4.5 秒倒计时环", "notes": "G7+C8 清亮钟琴“叮”+ 暖垫 + 星屑闪光；0.65s", "ogg": "export/sfx/golden_spawn.ogg", "dur": 0.65, "pitch": "none", "peak": -4.0, "mom": -14.26, "tier": null, "phase": null, "remaining": null}, {"id": "golden_expire", "event": "golden.expire", "name": "金蛋糕过期下行“叮…”", "category": "eat", "priority": "secondary", "trigger": "金蛋糕 4.5 秒未吃、缩小消失帧", "notes": "G6→E6→C6 三连下行钟琴，逐音减弱；0.70s，峰值 -8dBFS", "ogg": "export/sfx/golden_expire.ogg", "dur": 0.7, "pitch": "none", "peak": -8.0, "mom": -17.78, "tier": null, "phase": null, "remaining": null}, {"id": "dodge_clean", "event": "dodge.clean", "name": "干净躲避轻“嗖”", "category": "reward", "priority": "secondary", "trigger": "落刀判定后：小鸟不在危险区且本刀未命中（干净躲避）时，在落刀音后 +50ms 播放", "notes": "轻“嗖”风声：带通噪声 1500→3600→1300Hz 钟形包络；0.22s，峰值 -9dBFS", "ogg": "export/sfx/dodge_clean.ogg", "dur": 0.22, "pitch": "none", "peak": -9.0, "mom": -25.33, "tier": null, "phase": null, "remaining": null}, {"id": "dodge_reward", "event": "dodge.reward", "name": "闪避奖励", "category": "reward", "priority": "important", "trigger": "干净躲避计数每满 3 次时，在 dodge_clean 之后 +80ms 播放；与“闪避奖励 +X”同步", "notes": "两连上行小叮 G6→C7 + 木琴 + 轻闪；0.42s", "ogg": "export/sfx/dodge_reward.ogg", "dur": 0.42, "pitch": "none", "peak": -4.5, "mom": -16.0, "tier": null, "phase": null, "remaining": null}, {"id": "shield_block", "event": "shield.block", "name": "护盾抵挡“啵”", "category": "reward", "priority": "important", "trigger": "护盾抵挡一次命中时（替代 hit.*，不扣心）；与粉色泡泡破裂同步", "notes": "泡泡“啵”：420→1150→480Hz 滑音 + E7/B7 钟琴余音 + 高频气泡细响 + 轻 pop；0.40s", "ogg": "export/sfx/shield_block.ogg", "dur": 0.4, "pitch": "none", "peak": -3.5, "mom": -19.78, "tier": null, "phase": null, "remaining": null}, {"id": "speed_boost", "event": "speed.boost", "name": "加速生效“呼”", "category": "reward", "priority": "secondary", "trigger": "吃到芝士粒后 2.5 秒加速窗口开始（或吃到瞬间 +150ms）", "notes": "短促“呼”：扫频噪声 380→3200→2600Hz + 上滑 600→1300Hz；0.40s", "ogg": "export/sfx/speed_boost.ogg", "dur": 0.4, "pitch": "none", "peak": -5.0, "mom": -19.97, "tier": null, "phase": null, "remaining": null}, {"id": "countdown_tick", "event": "countdown.tick", "name": "最后 10 秒“滴”", "category": "timer", "priority": "important", "trigger": "剩余时间 10→4 秒，每秒整点（50.0–56.0s）播放一次", "notes": "短“滴”：A5 880Hz + 2/3 次谐波，指数衰减 35ms；0.13s，清晰不刺耳", "ogg": "export/sfx/countdown_tick.ogg", "dur": 0.13, "pitch": "none", "peak": -4.0, "mom": -21.24, "tier": null, "phase": null, "remaining": null}, {"id": "countdown_final_3", "event": "countdown.final", "name": "最后 3 秒“滴”（3）", "category": "timer", "priority": "important", "trigger": "剩余 3.0 秒（57.0s）播放；对应 remaining=3", "notes": "升调“滴”：C6 1046Hz，更亮更短促；0.18s", "ogg": "export/sfx/countdown_final_3.ogg", "dur": 0.18, "pitch": "none", "peak": -4.0, "mom": -21.83, "tier": null, "phase": null, "remaining": 3}, {"id": "countdown_final_2", "event": "countdown.final", "name": "最后 3 秒“滴”（2）", "category": "timer", "priority": "important", "trigger": "剩余 2.0 秒（58.0s）播放；对应 remaining=2", "notes": "升调“滴”：E6 1318Hz；0.18s", "ogg": "export/sfx/countdown_final_2.ogg", "dur": 0.18, "pitch": "none", "peak": -4.0, "mom": -21.05, "tier": null, "phase": null, "remaining": 2}, {"id": "countdown_final_1", "event": "countdown.final", "name": "最后 3 秒“滴”（1）", "category": "timer", "priority": "important", "trigger": "剩余 1.0 秒（59.0s）播放；对应 remaining=1", "notes": "升调“滴”：G6 1568Hz；0.18s", "ogg": "export/sfx/countdown_final_1.ogg", "dur": 0.18, "pitch": "none", "peak": -4.0, "mom": -19.96, "tier": null, "phase": null, "remaining": 1}, {"id": "knife_down", "event": "timer.knife_down", "name": "58.5 秒收刀“哐”", "category": "timer", "priority": "critical", "trigger": "局内时间 58.5 秒（停止起手 / 人类收刀动画开始）", "notes": "金属工具放下“哐”：520Hz 基频非谐金属泛音 + 700–3800Hz 敲击 + 105→48Hz 桌面轻震 + 36Hz 工具轻颤 + 轻气声“叹气”；0.75s", "ogg": "export/sfx/knife_down.ogg", "dur": 0.75, "pitch": "none", "peak": -2.0, "mom": -18.68, "tier": null, "phase": null, "remaining": null}, {"id": "time_up", "event": "match.time_up", "name": "60 秒到点“叮！”", "category": "timer", "priority": "critical", "trigger": "局内时间 60.0 秒（撑到收桌，还有心）；BGM 同一帧自然结束", "notes": "清脆“叮！”：C6-E6-G6-C7-G7 钟琴和弦齐鸣 + C 大调暖垫 + 星屑 + 高音三角铁；1.10s", "ogg": "export/sfx/time_up.ogg", "dur": 1.1, "pitch": "none", "peak": -2.0, "mom": -14.63, "tier": null, "phase": null, "remaining": null}, {"id": "fail_sting", "event": "match.fail", "name": "心数归零失败长号", "category": "timer", "priority": "critical", "trigger": "第 3 颗心被打掉（心数归零）帧 +120ms 播放（命中音之后）；同时 BGM 150ms 淡出；约 +350ms 结算面板滑入并起播 bgm_result_fail", "notes": "卡通长号下行“哇-哇-哇——哇”：G3→E3→C3→C3 下滑，带颤音与低通；叠小鸟低落“啾…”与结尾闷鼓；1.55s；不恐怖、不悲情", "ogg": "export/sfx/fail_sting.ogg", "dur": 1.55, "pitch": "none", "peak": -2.5, "mom": -10.77, "tier": null, "phase": null, "remaining": null}, {"id": "result_score_tick", "event": "result.score_tick", "name": "结算滚动计数“嘀”", "category": "result", "priority": "secondary", "trigger": "结算主分数 0.4 秒滚动上涨期间，每 40–50ms 触发一次（循环/重触发，最多 1 个实例）", "notes": "极短计数“嘀”：1650Hz + 2470Hz，10ms 衰减；0.055s，峰值 -12dBFS", "ogg": "export/sfx/result_score_tick.ogg", "dur": 0.055, "pitch": "none", "peak": -12.0, "mom": -33.59, "tier": null, "phase": null, "remaining": null}, {"id": "result_score_finish", "event": "result.score_finish", "name": "结算分数落定“叮”", "category": "result", "priority": "important", "trigger": "结算分数滚动停止帧（落定）", "notes": "清脆双音“叮”：C6+G6 + 高音 C7；0.60s", "ogg": "export/sfx/result_score_finish.ogg", "dur": 0.6, "pitch": "none", "peak": -4.5, "mom": -16.3, "tier": null, "phase": null, "remaining": null}, {"id": "stinger_new_record", "event": "result.new_record", "name": "新纪录号角", "category": "result", "priority": "important", "trigger": "结算判定破纪录、金色印章砸下帧（约分数落定后）", "notes": "小号角上行号角 C5-E5-G5-C6（带和声与颤音）+ 小鼓滚奏 + 镲 + 钟琴闪光 + 暖垫；2.00s", "ogg": "export/sfx/stinger_new_record.ogg", "dur": 2.0, "pitch": "none", "peak": -2.0, "mom": -9.52, "tier": null, "phase": null, "remaining": null}, {"id": "ui_click", "event": "ui.click", "name": "UI 点击", "category": "ui", "priority": "ui", "trigger": "所有普通按钮点击（再来一局、返回主页、设置项等）", "notes": "柔和清脆的小气泡“嗒”：980→700Hz 短滑音 + 2–6kHz 微噪声；0.08s", "ogg": "export/sfx/ui_click.ogg", "dur": 0.08, "pitch": "none", "peak": -10.0, "mom": -29.9, "tier": null, "phase": null, "remaining": null}, {"id": "ui_back", "event": "ui.back", "name": "UI 返回", "category": "ui", "priority": "ui", "trigger": "返回 / 关闭弹窗 / 次级按钮", "notes": "下行两连轻音 760→560Hz；0.16s", "ogg": "export/sfx/ui_back.ogg", "dur": 0.16, "pitch": "none", "peak": -10.0, "mom": -26.54, "tier": null, "phase": null, "remaining": null}, {"id": "ui_pause", "event": "ui.pause", "name": "暂停", "category": "ui", "priority": "ui", "trigger": "点击暂停按钮（同时 BGM 降低 6dB 或暂停）", "notes": "下行软木琴两音 E6→C6；0.34s", "ogg": "export/sfx/ui_pause.ogg", "dur": 0.34, "pitch": "none", "peak": -9.0, "mom": -20.95, "tier": null, "phase": null, "remaining": null}, {"id": "ui_resume", "event": "ui.resume", "name": "恢复", "category": "ui", "priority": "ui", "trigger": "点击继续 / 关闭暂停面板", "notes": "上行软木琴两音 C6→E6；0.34s", "ogg": "export/sfx/ui_resume.ogg", "dur": 0.34, "pitch": "none", "peak": -9.0, "mom": -21.51, "tier": null, "phase": null, "remaining": null}, {"id": "ui_start", "event": "ui.start", "name": "开始游戏", "category": "ui", "priority": "important", "trigger": "主页点击“开始”/ 再来一局确认后、局内 0.0 秒之前（约提前 0.25s 也可）", "notes": "小风声 + 上行两连钟琴 C6→G6 + 高音 C7 + 暖垫；0.60s", "ogg": "export/sfx/ui_start.ogg", "dur": 0.6, "pitch": "none", "peak": -4.5, "mom": -14.79, "tier": null, "phase": null, "remaining": null}, {"id": "ui_toggle", "event": "ui.toggle", "name": "开关切换", "category": "ui", "priority": "ui", "trigger": "设置里音效/震动等开关切换", "notes": "干脆的“嗒”：1150Hz + 1750Hz 短脉冲；0.09s", "ogg": "export/sfx/ui_toggle.ogg", "dur": 0.09, "pitch": "none", "peak": -10.0, "mom": -32.45, "tier": null, "phase": null, "remaining": null}, {"id": "ui_tip", "event": "ui.tip", "name": "教学提示音", "category": "ui", "priority": "ui", "trigger": "教学文案气泡首次出现（6 条提示，每局仅首次各响一次；可与文字同步）", "notes": "柔和木琴双音 C6+E6；0.36s，峰值 -10dBFS", "ogg": "export/sfx/ui_tip.ogg", "dur": 0.36, "pitch": "none", "peak": -10.0, "mom": -22.48, "tier": null, "phase": null, "remaining": null}], "bgm": [{"id": "bgm_ingame_full", "title": "偷吃进行曲（60 秒满配混音）", "ogg": "export/bgm/bgm_ingame_full.ogg", "mp3": "export/bgm/bgm_ingame_full.mp3", "dur": 60.0, "bpm": 160, "key": "C 大调", "mood": "轻快、俏皮、带点偷偷摸摸的紧张感；木质木琴 + 拨弦 + 卡通打击乐，不恐怖", "scene": "局内 60 秒整曲（四层满配），用于简单播放、试听、视频录制；正式游戏建议用 4 条分层 stem 同步播放", "loop": false, "role": "ingame_full"}, {"id": "bgm_ingame_l0_base", "title": "局内层 0 · 木琴主旋律 + 拨弦伴奏 + 轻木鱼", "ogg": "export/bgm/bgm_ingame_l0_base.ogg", "mp3": "export/bgm/bgm_ingame_l0_base.mp3", "dur": 60.0, "bpm": 160, "key": "C 大调", "mood": "轻松、俏皮、有旋律记忆点", "scene": "P0 热身（0–10s）起播，全程保持 1.0 音量", "loop": false, "role": "ingame_stem"}, {"id": "bgm_ingame_l1_drums", "title": "局内层 1 · 底鼓 + 军鼓 + 踩镲 + 沙锤", "ogg": "export/bgm/bgm_ingame_l1_drums.ogg", "mp3": "export/bgm/bgm_ingame_l1_drums.mp3", "dur": 60.0, "bpm": 160, "key": "C 大调", "mood": "弹跳、有推进力，不重型", "scene": "P1 加速（10s 起）叠加，音量 0→1（约 60ms 斜坡）", "loop": false, "role": "ingame_stem"}, {"id": "bgm_ingame_l2_bass", "title": "局内层 2 · 拨弦低音走动", "ogg": "export/bgm/bgm_ingame_l2_bass.ogg", "mp3": "export/bgm/bgm_ingame_l2_bass.mp3", "dur": 60.0, "bpm": 160, "key": "C 大调", "mood": "厚实、有弹性、给中段压住重心", "scene": "P2 高压（25s 起）叠加，音量 0→1", "loop": false, "role": "ingame_stem"}, {"id": "bgm_ingame_l3_tension", "title": "局内层 3 · 16 分木琴固定音型 + 铜管切分 + 铃鼓", "ogg": "export/bgm/bgm_ingame_l3_tension.ogg", "mp3": "export/bgm/bgm_ingame_l3_tension.mp3", "dur": 60.0, "bpm": 160, "key": "C 大调", "mood": "紧迫、加速、卡通式“要出事啦”", "scene": "P3 高潮（45s 起）叠加，音量 0→1；58.5s 收束小节全层齐奏", "loop": false, "role": "ingame_stem"}, {"id": "bgm_menu_loop", "title": "开饭前的小调（菜单循环曲）", "ogg": "export/bgm/bgm_menu_loop.ogg", "mp3": "export/bgm/bgm_menu_loop.mp3", "dur": 32.0, "bpm": 120, "key": "C 大调", "mood": "悠闲、轻快、带一点期待感", "scene": "主页 / 菜单 / 暂停界面循环；与局内曲同主题（A 段旋律动机）但更慢更松", "loop": true, "role": "menu_loop"}, {"id": "bgm_result_win", "title": "撑到收桌（胜利结算短乐句）", "ogg": "export/bgm/bgm_result_win.ogg", "mp3": "export/bgm/bgm_result_win.mp3", "dur": 5.2, "bpm": 150, "key": "C 大调", "mood": "明亮、得意、卡通“哒哒——噔！”", "scene": "60 秒到点且还有心 → 结算面板滑入后约 0.25 秒起播（time_up 叮声之后）", "loop": false, "role": "result_win"}, {"id": "bgm_result_fail", "title": "被赶下桌（失败结算短乐句）", "ogg": "export/bgm/bgm_result_fail.ogg", "mp3": "export/bgm/bgm_result_fail.mp3", "dur": 4.6, "bpm": 96, "key": "A 小调", "mood": "小失落、委屈、但仍卡通可爱（不恐怖、不悲情）", "scene": "心数归零 → 立即播 fail_sting（1.55s 长号）→ 结算面板滑入后约 0.35 秒起播本曲", "loop": false, "role": "result_fail"}], "phases": {"P0": {"start_s": 0.0, "end_s": 10.0, "label": "热身/教学", "layers": {"base": 1.0, "drums": 0.0, "bass": 0.0, "tension": 0.0}}, "P1": {"start_s": 10.0, "end_s": 25.0, "label": "加速", "layers": {"base": 1.0, "drums": 1.0, "bass": 0.0, "tension": 0.0}}, "P2": {"start_s": 25.0, "end_s": 45.0, "label": "高压", "layers": {"base": 1.0, "drums": 1.0, "bass": 1.0, "tension": 0.0}}, "P3": {"start_s": 45.0, "end_s": 58.5, "label": "高潮", "layers": {"base": 1.0, "drums": 1.0, "bass": 1.0, "tension": 1.0}}, "OUTRO": {"start_s": 58.5, "end_s": 60.0, "label": "收刀/收束", "layers": {"base": 1.0, "drums": 1.0, "bass": 1.0, "tension": 1.0}}}};
+const CAT_NAMES = {
+  attack_warning: '攻击预警（核心：快/慢必须一耳朵分开）',
+  attack_action: '挥击 / 落空 / 合击',
+  hit: '被击中 / 掉心',
+  movement: '小鸟身法',
+  eat: '进食 / 得分 / 特殊食物',
+  reward: '躲避 / 奖励 / 护盾 / 加速',
+  timer: '倒计时 / 收刀 / 结算提示',
+  result: '结算',
+  ui: 'UI'
+};
+const PRI_ORDER = {critical:0, important:1, secondary:2, ui:3};
+
+/* ---------- 全局音量 ---------- */
+const volEl = document.getElementById('vol');
+let masterVol = 0.85;
+volEl.oninput = () => { masterVol = volEl.value / 100; };
+
+/* ---------- 局内四层模拟 ---------- */
+const STEMS = [
+  {layer:'base',    id:'bgm_ingame_l0_base',    name:'L0 base · 木琴主旋律 + 拨弦 + 木鱼'},
+  {layer:'drums',   id:'bgm_ingame_l1_drums',   name:'L1 drums · 底鼓 + 军鼓 + 踩镲 + 沙锤'},
+  {layer:'bass',    id:'bgm_ingame_l2_bass',    name:'L2 bass · 拨弦低音走动'},
+  {layer:'tension', id:'bgm_ingame_l3_tension', name:'L3 tension · 16分音型 + 铜管切分 + 铃鼓'}
+];
+const stemAudios = {};
+const stemSliders = {};
+const layersEl = document.getElementById('layers');
+STEMS.forEach(s => {
+  const card = document.createElement('div');
+  card.className = 'layer';
+  card.innerHTML = `<b>${s.name}</b><input type="range" min="0" max="100" value="${s.layer==='base'?100:0}"><span class="muted">0%</span>`;
+  layersEl.appendChild(card);
+  const audio = new Audio('export/bgm/' + s.id + '.ogg');
+  audio.preload = 'auto';
+  stemAudios[s.layer] = audio;
+  const slider = card.querySelector('input');
+  const label = card.querySelector('span');
+  stemSliders[s.layer] = {slider, label, target: s.layer==='base'?1:0, cur: s.layer==='base'?1:0, manual: false};
+  slider.oninput = () => {
+    stemSliders[s.layer].manual = true;
+    stemSliders[s.layer].target = slider.value / 100;
+    stemSliders[s.layer].cur = slider.value / 100;
+    label.textContent = slider.value + '%';
+  };
+});
+const fullAudio = new Audio('export/bgm/bgm_ingame_full.ogg'); fullAudio.preload = 'auto';
+
+let simActive = false, simStart = 0, duckUntil = 0, duckDb = 0, lastTick = -1, ticked = new Set();
+const PHASES = DATA.phases;
+const phaseBadge = document.getElementById('phase-badge');
+const progEl = document.getElementById('prog');
+const timeLabel = document.getElementById('time-label');
+const btnSim = document.getElementById('btn-sim');
+
+function setLayerTargets(phase) {
+  const lv = PHASES[phase].layers;
+  Object.keys(lv).forEach(k => {
+    if (!stemSliders[k].manual) stemSliders[k].target = lv[k];
+  });
+}
+function stopAll() {
+  simActive = false;
+  Object.values(stemAudios).forEach(a => { a.pause(); a.currentTime = 0; });
+  fullAudio.pause(); fullAudio.currentTime = 0;
+  btnSim.classList.remove('active');
+  phaseBadge.textContent = '未播放';
+}
+function startSim() {
+  stopAll();
+  Object.keys(stemSliders).forEach(k => { stemSliders[k].manual = false; });
+  Object.values(stemAudios).forEach(a => { a.currentTime = 0; });
+  const t0 = performance.now() / 1000;
+  let started = false;
+  // 等待四条 stem 都 ready 后同帧启动
+  const tryStart = () => {
+    if (Object.values(stemAudios).every(a => a.readyState >= 3)) {
+      Object.values(stemAudios).forEach(a => { a.currentTime = 0; a.play(); });
+      simStart = performance.now() / 1000;
+      simActive = true; lastTick = -1; ticked = new Set(); duckUntil = 0;
+      btnSim.classList.add('active');
+    } else if (performance.now()/1000 - t0 < 8) {
+      setTimeout(tryStart, 60);
+    } else { alert('音频加载较慢，请检查 export/bgm/ 下的 ogg 文件是否与 preview.html 同目录。'); }
+  };
+  tryStart();
+}
+function duck(duration, db) {
+  const now = performance.now() / 1000;
+  duckUntil = now + duration; duckDb = db;
+}
+function updateSim() {
+  const now = performance.now() / 1000;
+  let t = simActive ? (stemAudios.base.currentTime || 0) : 0;
+  if (simActive) {
+    // 阶段
+    let phase = 'P0';
+    if (t >= 58.5) phase = 'OUTRO'; else if (t >= 45) phase = 'P3'; else if (t >= 25) phase = 'P2'; else if (t >= 10) phase = 'P1';
+    phaseBadge.textContent = phase + ' · ' + PHASES[phase].label + ' · 剩余 ' + Math.max(0, 60 - t).toFixed(1) + 's';
+    setLayerTargets(phase);
+    // 自动演示事件（仅在第一次经过时触发）
+    const cues = [
+      {t:2.2,  fn:()=>{ duck(1.4, 0.63); }},
+      {t:5.2,  fn:()=>{ duck(0.2, 0.79); }},
+      {t:8.0,  fn:()=>{ duck(1.4, 0.63); }},
+      {t:30.0, fn:()=>{ duck(0.95, 0.63); }},
+      {t:58.5, fn:()=>{ duck(0.75, 0.79); }}
+    ];
+    cues.forEach((c, i) => { if (t >= c.t && t < c.t + 0.25 && !ticked.has('c'+i)) { ticked.add('c'+i); c.fn(); } });
+    // 到 60s 自然停止
+    if (t >= 60.0) { stopAll(); }
+  }
+  // 应用音量（duck 包络 20ms attack / 250ms release 的简化）
+  const duckMul = now < duckUntil ? duckDb : 1.0;
+  Object.keys(stemSliders).forEach(k => {
+    const st = stemSliders[k];
+    st.cur += (st.target - st.cur) * 0.08;
+    const a = stemAudios[k];
+    a.volume = Math.max(0, Math.min(1, st.cur * masterVol * duckMul));
+    if (!st.manual) { st.slider.value = Math.round(st.cur * 100); st.label.textContent = Math.round(st.cur * 100) + '%'; }
+  });
+  if (simActive) {
+    progEl.style.width = Math.min(100, t / 60 * 100) + '%';
+    timeLabel.textContent = t.toFixed(1) + ' / 60.0 s' + (now < duckUntil ? '  🔉 duck −4dB' : '');
+  }
+  requestAnimationFrame(updateSim);
+}
+requestAnimationFrame(updateSim);
+btnSim.onclick = startSim;
+document.getElementById('btn-stop').onclick = stopAll;
+document.getElementById('btn-duck').onclick = () => duck(1.2, 0.63);
+document.getElementById('btn-full').onclick = () => {
+  stopAll();
+  fullAudio.currentTime = 0; fullAudio.volume = masterVol; fullAudio.play();
+  phaseBadge.textContent = '满配 full 播放中'; btnSim.classList.add('active');
+};
+fullAudio.onended = () => { if (!simActive) { phaseBadge.textContent = '未播放'; btnSim.classList.remove('active'); } };
+
+/* ---------- 菜单 / 结算 BGM 卡片 ---------- */
+const tracksEl = document.getElementById('tracks');
+const trackAudios = [];
+DATA.bgm.filter(b => b.role !== 'ingame_stem' && b.role !== 'ingame_full').forEach(b => {
+  const card = document.createElement('div');
+  card.className = 'track';
+  card.innerHTML = `<b>${b.title}</b><div class="meta">${b.bpm} BPM · ${b.key} · ${b.dur.toFixed(1)}s${b.loop ? ' · 循环' : ''}<br>${b.mood}</div>
+    <div class="row"><button>▶ 播放</button><button class="muted-btn">■ 停止</button></div>`;
+  tracksEl.appendChild(card);
+  const audio = new Audio(b.ogg); audio.preload = 'none'; audio.loop = !!b.loop;
+  trackAudios.push(audio);
+  const [playBtn, stopBtn] = card.querySelectorAll('button');
+  playBtn.onclick = () => {
+    trackAudios.forEach(a => { a.pause(); a.currentTime = 0; });
+    audio.volume = masterVol; audio.currentTime = 0; audio.play();
+  };
+  stopBtn.onclick = () => { audio.pause(); audio.currentTime = 0; };
+});
+
+/* ---------- SFX 卡片 ---------- */
+const root = document.getElementById('sfx-root');
+const comboEl = document.getElementById('combo');
+const comboLabel = document.getElementById('combo-label');
+let combo = 0;
+comboEl.oninput = () => { combo = +comboEl.value; const semi = Math.min(6, Math.floor(combo / 2)); comboLabel.textContent = combo + '（+' + semi + ' 半音）'; };
+let currentSfx = null, currentCard = null;
+function playSfx(s, card) {
+  if (currentSfx) { try { currentSfx.pause(); } catch(e){} }
+  if (currentCard) currentCard.classList.remove('playing');
+  const a = new Audio(s.ogg);
+  a.volume = masterVol;
+  if (s.pitch && s.pitch.indexOf('combo') === 0) {
+    const semi = Math.min(6, Math.floor(combo / 2));
+    a.preservesPitch = false; a.playbackRate = Math.pow(2, semi / 12);
+  }
+  currentSfx = a; currentCard = card;
+  card.classList.add('playing');
+  a.onended = () => { card.classList.remove('playing'); if (currentSfx === a) { currentSfx = null; currentCard = null; } };
+  a.play().catch(()=>{});
+}
+const cats = {};
+DATA.sfx.forEach(s => { (cats[s.category] = cats[s.category] || []).push(s); });
+Object.keys(CAT_NAMES).forEach(cat => {
+  if (!cats[cat]) return;
+  const h = document.createElement('div'); h.className = 'cat-title'; h.textContent = CAT_NAMES[cat] + '（' + cats[cat].length + '）';
+  root.appendChild(h);
+  const g = document.createElement('div'); g.className = 'grid';
+  cats[cat].slice().sort((a,b) => (PRI_ORDER[a.priority]-PRI_ORDER[b.priority]) || a.id.localeCompare(b.id)).forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'sfx';
+    card.innerHTML = `<span class="pri ${s.priority}">${s.priority}</span>
+      <div class="nm">${s.name} <span class="muted">· ${s.dur.toFixed(2)}s</span></div>
+      <div class="ev">${s.event}${s.tier ? ' [tier '+s.tier+']' : ''}${s.phase ? ' ['+s.phase+']' : ''}${s.remaining ? ' [剩余 '+s.remaining+'s]' : ''}</div>
+      <div class="info">${s.trigger}</div>`;
+    card.title = s.notes + '\n峰值 ' + s.peak + ' dBFS · 最大瞬时 ' + s.mom + ' LUFS';
+    card.onclick = () => playSfx(s, card);
+    g.appendChild(card);
+  });
+  root.appendChild(g);
+});
+</script>
+</body>
+</html>

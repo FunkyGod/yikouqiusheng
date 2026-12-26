@@ -1,0 +1,79 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一口求生 · 团子的第一口</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d2226;height:100dvh;display:grid;place-items:center}
+svg{display:block;width:min(100vw,56.25dvh);height:auto}
+text{font:700 36px "Microsoft YaHei",sans-serif;fill:#fff3d6}
+.number{font:700 74px Bahnschrift,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.small{font-size:32px;fill:#a1d8cd}
+.caption{font-size:54px}
+</style>
+<svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="老周疑惑地看着团子，团子正在观察面包屑。顶部显示零分、三颗心、59.0 秒。左下是冲刺和扑跃的就绪提示。">
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0e2429"/><stop offset="1" stop-color="#1c383c"/>
+  </linearGradient>
+  <linearGradient id="shade" x2="0" y2="1">
+   <stop stop-color="#0e2429"/><stop offset=".63" stop-color="#0e2429"/>
+   <stop offset="1" stop-color="#0e2429" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="edge" x2="0" y2="1">
+   <stop stop-color="#527670"/><stop offset=".12" stop-color="#315752"/>
+   <stop offset=".55" stop-color="#234343"/><stop offset="1" stop-color="#0e2429"/>
+  </linearGradient>
+  <linearGradient id="coral" x2="0" y2="1">
+   <stop stop-color="#ff8580"/><stop offset="1" stop-color="#e63946"/>
+  </linearGradient>
+  <g id="heart" stroke-linejoin="round">
+   <path d="M0 22 Q-38 -4 -20 -18 Q-10 -26 0 -14 Q10 -26 20 -18 Q38 -4 0 22Z" fill="url(#coral)" stroke="#ffd4ae" stroke-width="3"/>
+   <path d="M-16 -9 Q-14 -14 -10 -13" stroke="#fff3d6" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="ready"><circle r="44" fill="#17474a" stroke="#70e0cb" stroke-width="6"/>
+   <path d="M-34 -15A37 37 0 0 1 20 -31" fill="none" stroke="#d6fff2" stroke-width="4" stroke-linecap="round"/></g>
+ </defs>
+ <rect width="1080" height="1920" fill="url(#night)"/>
+ <image href="table_cute.png" x="0" y="177" width="1080" height="1440"/>
+ <rect width="1080" height="272" fill="url(#shade)"/>
+ <g transform="translate(38 0)">
+  <text class="number" x="0" y="81">0</text>
+  <text x="68" y="53">连击 0</text>
+  <text class="small" x="67" y="98">口味 0/4</text>
+  <g fill="#1b363b" stroke="#88aba7" stroke-width="4">
+   <circle cx="217" cy="41" r="10"/><circle cx="251" cy="41" r="10"/><circle cx="285" cy="41" r="10"/>
+  </g>
+ </g>
+ <g transform="translate(540 67)">
+  <circle r="22" cx="-95" fill="none" stroke="#ffd166" stroke-width="5"/>
+  <path d="M-95 -11V0L-85 4 M-101 -31H-89" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <text x="28" y="25" text-anchor="middle" class="number">59.0</text>
+ </g>
+ <use href="#heart" x="780" y="66"/><use href="#heart" x="846" y="66"/><use href="#heart" x="912" y="66"/>
+ <path d="M993 47V85M1017 47V85" stroke="#fff3d6" stroke-width="14" stroke-linecap="round"/>
+ <g transform="translate(540 1489)">
+  <path d="M-218 0Q-180 -24 -132 0 M-197 -23L-221 0L-191 13" stroke="#754123" fill="none" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" opacity=".48"/>
+  <path d="M-218 0Q-180 -24 -132 0 M-197 -23L-221 0L-191 13" stroke="#fff3d6" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="-116" r="39" fill="#FFF8E6" fill-opacity=".50" stroke="#FFF8E6" stroke-width="5"/>
+  <circle cx="-116" r="22" fill="#FFF8E6" fill-opacity=".87"/>
+  <text class="caption" x="-46" y="19" fill="#fff3d6" stroke="#754123" stroke-width="10" paint-order="stroke">拖动移动</text>
+ </g>
+ <rect y="1617" width="1080" height="303" fill="#0e2429"/>
+ <rect y="1617" width="1080" height="69" fill="url(#edge)"/>
+ <path d="M0 1617H1080" stroke="#99bab0" stroke-width="4"/>
+ <g transform="translate(92 1754)">
+  <use href="#ready"/>
+  <path d="M-8 -28L-27 4H-6L-15 30L25 -8H5L17 -28Z" fill="#fff3d6"/>
+  <path d="M-32 -10H-24M-32 13H-19" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+  <text x="65" y="14" style="font-size:42px">冲刺</text>
+ </g>
+ <g transform="translate(354 1754)">
+  <use href="#ready"/>
+  <path d="M-5 20Q-26 9 -29 -12Q-14 -9 -5 3ZM5 20Q26 9 29 -12Q14 -9 5 3Z" fill="#fff3d6"/>
+  <path d="M-12 -13L0 -26L12 -13M0 -22V3" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="65" y="14" style="font-size:42px">扑跃</text>
+ </g>
+</svg>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "one-bite-survival",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "description": "《一口求生》One Bite Survival — 60 秒竖屏 3D 躲避/抢食小游戏",
+  "scripts": {
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "dev": "node scripts/sync-assets.mjs && vite --host 0.0.0.0",
+    "build": "node scripts/sync-assets.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:audio": "node scripts/audio-check.mjs",
+    "test:mobile": "node scripts/mobile-check.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "playwright-core": "^1.56.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.7",
+    "vitest": "^3.2.4"
+  }
+}
