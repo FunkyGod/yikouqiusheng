@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 // base: './' 让 dist/ 可以部署到任意子路径（或直接由静态服务器托管）。
 export default defineConfig({
   base: './',
+  define: { __XHS_BUILD__: 'false' },
   server: { host: '0.0.0.0', port: 5173, strictPort: false },
   preview: { host: '0.0.0.0', port: 4173 },
   build: {

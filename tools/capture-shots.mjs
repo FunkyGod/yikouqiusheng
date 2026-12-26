@@ -18,7 +18,7 @@ const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('Failed to load resource')) errors.push(m.text()); });
-await page.goto(base, { waitUntil: 'networkidle' });
+await page.goto(base, { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => window.__app && window.__app.foodView, null, { timeout: 30000 });
 await page.waitForTimeout(900);
 await page.screenshot({ path: join(outDir, '00-start.png') });

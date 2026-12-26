@@ -17,6 +17,8 @@ import { AudioManager } from './audio/audio';
 import { UI, type ScreenName, type TutorialMsg } from './ui/hud';
 import { InputController } from './input/input';
 
+declare const __XHS_BUILD__: boolean;
+
 type AppState = 'menu' | 'playing' | 'paused' | 'result';
 
 const STORAGE_BEST = 'onebite.best.v1';
@@ -132,7 +134,7 @@ class App {
     });
     document.addEventListener('fullscreenchange', () => this.onFullscreenChange());
     document.addEventListener('webkitfullscreenchange', () => this.onFullscreenChange());
-    this.registerServiceWorker();
+    if (!__XHS_BUILD__) this.registerServiceWorker();
     this.lastFrame = performance.now();
     // 首次交互后解锁音频并播放主页音乐（浏览器自动播放策略）
     const unlock = () => {
@@ -359,6 +361,7 @@ class App {
 
   /** 进入全屏并尝试锁定竖屏（在用户手势中调用）；iOS Safari 不支持时静默降级 */
   private async enterImmersive(): Promise<void> {
+    if (__XHS_BUILD__) return;
     try {
       const doc: any = document;
       const el: any = document.getElementById('viewport');
@@ -390,6 +393,7 @@ class App {
   }
 
   private exitImmersive(): void {
+    if (__XHS_BUILD__) return;
     try {
       const doc: any = document;
       if (doc.fullscreenElement || doc.webkitFullscreenElement) {
@@ -402,6 +406,7 @@ class App {
   }
 
   private onFullscreenChange(): void {
+    if (__XHS_BUILD__) return;
     const doc: any = document;
     this.isFullscreen = !!(doc.fullscreenElement || doc.webkitFullscreenElement);
     const btn = document.getElementById('btn-fullscreen');
@@ -412,6 +417,7 @@ class App {
 
   /** iOS Safari（无 Fullscreen API、非主屏幕模式）给出“添加到主屏幕”提示 */
   private setupIosHint(): void {
+    if (__XHS_BUILD__) return;
     const ua = navigator.userAgent || '';
     const isIOS = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && (navigator as any).maxTouchPoints > 1);
     const standalone = (navigator as any).standalone === true || window.matchMedia('(display-mode: standalone)').matches;
@@ -422,6 +428,7 @@ class App {
 
   /** PWA：注册 Service Worker（仅生产环境 + 安全上下文；局域网 HTTP 下跳过，不影响游玩） */
   private registerServiceWorker(): void {
+    if (__XHS_BUILD__) return;
     if (!import.meta.env.PROD) return;
     if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
     const onLoad = () => {

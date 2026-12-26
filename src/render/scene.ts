@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { loadGltf } from './gltf';
 
 /** 桌面坐标（x 0–100 左→右，z 0–100 人类→镜头）→ 世界坐标（x -5..5, z -5..5, 1 单位 = 10 桌面单位） */
 export function tableToWorld(tx: number, tz: number, y = 0): THREE.Vector3 {
@@ -174,7 +174,7 @@ export class Stage {
 
   async loadEnvironment(): Promise<void> {
     try {
-      const { scene } = await new GLTFLoader().loadAsync((import.meta.env.BASE_URL || './') + 'models/env_dinner.glb');
+      const { scene } = await loadGltf('env_dinner');
       if (!scene.getObjectByName('env_table') || !scene.getObjectByName('env_mat')) throw new Error('Incomplete dinner scene');
       scene.scale.setScalar(10);
       scene.traverse(o => {

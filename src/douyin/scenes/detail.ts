@@ -1,0 +1,1 @@
+export { createDetail } from '../detail';

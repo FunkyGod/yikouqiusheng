@@ -3,6 +3,19 @@
 > 60 秒竖屏 3D 街机躲避 / 抢食小游戏。上方一个正对镜头的人类“老周”，左手菜刀 = 慢刀（红圈），右手餐叉 = 快刀（橙线）；下方桌面上一只小鸟“团子”（玩家），用 **拖动奔跑 / 推外圈冲刺 / 轻点扑跃** 三种身法躲刀抢食。
 > 玩法数值以 `docs/game-design.md`（**v0.4**：难度曲线为 **S0–S5 六段**，每 10 秒一档，S5 = 50–58.5s；金蛋糕最早 12 秒、稀有保底 sinceRare≥6）为准，美术与音频分别按 `docs/art-pipeline.md`、`docs/audio-design.md` 与 `assets/` 下实际交付物接入。
 
+## 在线试玩与发布
+
+- 自有站（Cloudflare Pages）：https://yikouqiusheng.funkygod.vip
+- TapTap Play 社区版：https://play.taptap.com/p/m49mky-yikouqiusheng
+- 源码（MIT）：https://github.com/FunkyGod/yikouqiusheng
+- 各平台发布状态、适配与验收记录：`docs/PUBLISHING.md`
+
+### 实机截图
+
+| 开始界面 | 快刀橙线 | 连击抢食 | 结算 |
+|---|---|---|---|
+| ![开始界面](docs/screenshots/01-start.png) | ![快刀](docs/screenshots/02-fast-fork.png) | ![连击](docs/screenshots/03-combo.png) | ![结算](docs/screenshots/06-result.png) |
+
 ---
 
 ## 1. 技术栈与工程结构
