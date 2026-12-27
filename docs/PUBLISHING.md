@@ -96,3 +96,7 @@
 - 抖音小站：task `7723620903376079652` 仍处理成功/已投稿（v0.0.1），无新增驳回或异常。
 - TapTap 开发者平台商店页 https://www.taptap.cn/app/1216336 HTTP 200；TapTap Play、Cloudflare Pages 均 HTTP 200。
 - 至此《一口求生》主要平台均已上线/发布；仅 B站 Toy 受账号 Toy CLI 白名单限制（`toy_status` 仍 `logged_in=false`），等平台资格审核。
+
+### 2026-12-27 18:00（北京时间）回查
+
+- 小红书小工具 appId `6b2fec84261c1b00159eba0c` 仍 status=2「已发布」；抖音小站 task `7723620903376079652` 仍已投稿（v0.0.1）；TapTap、Cloudflare 均 HTTP 200；B站 Toy 仍 `logged_in=false`。
