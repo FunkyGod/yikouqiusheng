@@ -100,3 +100,7 @@
 ### 2026-12-27 18:00（北京时间）回查
 
 - 小红书小工具 appId `6b2fec84261c1b00159eba0c` 仍 status=2「已发布」；抖音小站 task `7723620903376079652` 仍已投稿（v0.0.1）；TapTap、Cloudflare 均 HTTP 200；B站 Toy 仍 `logged_in=false`。
+
+### 2026-12-27 21:00（北京时间）回查
+
+- 各平台无变化：小红书已发布，抖音已投稿，TapTap/Cloudflare 正常；B站 Toy 不发布。
