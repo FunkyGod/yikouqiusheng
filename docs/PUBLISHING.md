@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | TapTap Play（社区版） | ✅ 已上线 | https://play.taptap.com/p/m49mky-yikouqiusheng （game id `u-n398hnrgzq`，code `m49mky`，快照 `b0147ffd961f6124a046`） | `dist/taptap-play/`（7,351,231 B，181 文件） | 首次 `publish_game` 返回结果未知，经 `manage_game status` 核对快照已检查通过并上线；`check` 0 block（2 warn：`config.no_demo`、`code.local_storage`，桥接层已为 feed 提供 localStorage shim）；压缩音频 4.48 MiB；注入 `tap-host-bridge.js` 与安全区 CSS；无头 390×844 / 320×568 全流程验收通过；平台自检仅 1 条 warn：沙箱 iframe 禁用 serviceWorker（不影响游玩） |
 | TapTap 开发者平台 | ✅ 已上线 | app_id `1216336`，版本 `V-20261226`（version_id/audit_id `1599115`）；商店页 https://www.taptap.cn/app/1216336 | H5 包 5,432,684 B（package_id `998825`） | 宣传图 v2 去除多余文案、precheck passed、blockers=[]；2026-12-27 00:45 审核通过并自动发布上线（日志 `review_approved` + `published`） |
-| 小红书小工具 | ✅ 已送审·审核中 | appId `6b2fec84261c1b00159eba0c`，v1.0.0，status=1「审核中」，rejectReason 为空（2026-12-27 送审）；预览 appId `6b2fe798261c1b00159eb97d`，二维码 `dist/xiaohongshu-publish/preview-qr.png` | `dist/yikouqiusheng-xhs-1.0.0.zip`（3,434,731 B，75 文件，根目录 `index.html`）；适配目录 `dist/xiaohongshu/` | 适配为经典脚本 IIFE（无 `type=module`）、无 fetch/XHR、模型/图集 JSON 以经典脚本数据注入并用 `GLTFLoader.parse` 解析、SFX/BGM 用 HTMLAudio 池、音频仅 MP3（容器不支持 OGG）、移除 manifest/SW/全屏/Worker；`audit_artifact.py` PASS（0 error / 1 warn：zip 3.28MiB > 建议 2MiB，硬限 10MiB）；无头 390×844 / 320×568 全流程通过；zip/图标/封面已上传，预览二维码已生成并回传主对话；用户已扫码并明确回复「预览通过，可以送审」，已执行 `redapp submit --confirm` 送审成功（appId `6b2fec84261c1b00159eba0c`，v1.0.0，status=1 审核中，rejectReason 为空） |
+| 小红书小工具 | ✅ 已发布 | appId `6b2fec84261c1b00159eba0c`，v1.0.0，status=2「已发布」，rejectReason 为空；预览 appId `6b2fe798261c1b00159eb97d`，二维码 `dist/xiaohongshu-publish/preview-qr.png` | `dist/yikouqiusheng-xhs-1.0.0.zip`（3,434,731 B，75 文件，根目录 `index.html`）；适配目录 `dist/xiaohongshu/` | 适配为经典脚本 IIFE（无 `type=module`）、无 fetch/XHR、模型/图集 JSON 以经典脚本数据注入并用 `GLTFLoader.parse` 解析、SFX/BGM 用 HTMLAudio 池、音频仅 MP3（容器不支持 OGG）、移除 manifest/SW/全屏/Worker；`audit_artifact.py` PASS（0 error / 1 warn：zip 3.28MiB > 建议 2MiB，硬限 10MiB）；无头 390×844 / 320×568 全流程通过；zip/图标/封面已上传，预览二维码已生成并回传主对话；用户已扫码并明确回复「预览通过，可以送审」，已执行 `redapp submit --confirm` 送审成功（appId `6b2fec84261c1b00159eba0c`，v1.0.0，status=1 审核中，rejectReason 为空） |
 | 抖音小站 | ✅ 已投稿·审核中 | task_id `7723620903376079652`，app_id `ttbc16caab233e738621`，版本 `0.0.1`；作品页 https://creator.douyin.com/doubridge/?task_id=7723620903376079652 | `dist/douyin/`（工程，85 文件 5.29 MiB）；`dist/douyin-interact.zip`（3,601,546 B，sha256 `63a9b7a64f963acc116b3919133250265a162b2d163890e8080e141ffaa65c76`）；封面 `dist/douyin-cover.jpg`（900×1200） | Three.js r160（vendor/three160）离线版：`main.js` + 独立 `scenes/feed.js` / `scenes/detail.js` 分包、纯 WebGL + 离屏 2D HUD CanvasTexture（正交叠加）、`safe-layout` 安全区避让、自绘「开饭！进入挑战」入口（`dy.enterDetail()`）、`dy.deferFeedReady()`、`dy.onLifecycleChange()`、`dy.watchSafeArea()`；模型 base64 分块注入（`GLTFLoader.parse`）、音频 MP3 池、`window.__ONEBITE_DATA__` 注入图集/音频清单；`check` 0 error（13 warn：localStorage、动态 RegExp、CanvasGradient 透明端点、离屏 Canvas 初始化、Three 内部 compile 扫描等）；最终 ZIP 双 DPR 自检 `startup/round_trip/actions` 全部 passed（DPR1/DPR2，Feed 点按→进详情→开饭→拖动→暂停→继续→返回再进），`--scene detail` 详情冷启动 passed；首屏样式校验 stage 3 通过；门户确认协议并点击「发布到抖音」，`status` 回读 `publish_status=2`「已投稿」，`published_at=2026-12-26T16:25:51.746Z`（不以 published 字段推断审核通过） |
 | Cloudflare Pages | ✅ 已部署 | https://yikouqiusheng.funkygod.vip （项目 `yikouqiusheng`，部署 `b0dd2dbf`（最终提交 `553a77b`），HTTP 200） | 由 GitHub `FunkyGod/yikouqiusheng` main 自动构建（`npm run build`，输出 `dist`） | CNAME `yikouqiusheng.funkygod.vip` → `yikouqiusheng.pages.dev`（proxied）；已验证页面 HTTP 200、标题《一口求生 · One Bite Survival》 |
 | GitHub | ✅ 已开源 | https://github.com/FunkyGod/yikouqiusheng （MIT） | 仓库根 | 已脱敏；含源码、素材、设计文档、实机截图 `docs/screenshots/`、发布工具 `tools/`、抖音 r160 构建依赖 `vendor/`、发布记录；`.gitignore` 排除 `dist/`、`.scratch/`、`node_modules/`、`public/audio/`、`public/models/`、音频母带 WAV |
@@ -79,7 +79,7 @@
 ## 用户需操作 / 阻塞
 1. **TapTap 开发者平台**：版本 `V-20261226`（audit `1599115`）、AI 声明（audit `542208`）、隐私声明（audit `48102`）、适龄 8+ 均审核中，等待平台结果；若被驳回按 `get-version` 的 `status_reason` 修复后重新提审。
 2. **抖音小站**：已投稿（`publish_status=2`），等待平台审核与上 Feed；可在创作者中心「内容管理」核对实际发布状态。
-3. **小红书小工具**：已送审（appId `6b2fec84261c1b00159eba0c`，v1.0.0，status=1「审核中」），等待平台审核结果。
+3. **小红书小工具**：已发布（appId `6b2fec84261c1b00159eba0c`，v1.0.0，status=2「已发布」，rejectReason 为空）。
 4. **B站 Toy**：等待账号「猫咪不吃愚」的 Toy CLI 白名单/资格审核结果；包已备好，未重复授权。
 5. **TapTap Play**：已上线；平台自检仅提示沙箱 iframe 中 serviceWorker 注册失败（warn），不影响游玩。
 
@@ -89,3 +89,10 @@
 - 小红书小工具：appId `6b2fec84261c1b00159eba0c` 仍 v1.0.0 status=1「审核中」，rejectReason 为空。
 - 抖音小站：task `7723620903376079652` 仍处理成功/已投稿（v0.0.1）。
 - TapTap Play、Cloudflare Pages、GitHub 均 HTTP 200。
+
+### 2026-12-27 15:00（北京时间）回查：小红书小工具已发布
+
+- 小红书小工具：redapp 实时查询 appId `6b2fec84261c1b00159eba0c` v1.0.0，`status=2`「已发布」，`rejectReason` 为空。
+- 抖音小站：task `7723620903376079652` 仍处理成功/已投稿（v0.0.1），无新增驳回或异常。
+- TapTap 开发者平台商店页 https://www.taptap.cn/app/1216336 HTTP 200；TapTap Play、Cloudflare Pages 均 HTTP 200。
+- 至此《一口求生》主要平台均已上线/发布；仅 B站 Toy 受账号 Toy CLI 白名单限制（`toy_status` 仍 `logged_in=false`），等平台资格审核。
