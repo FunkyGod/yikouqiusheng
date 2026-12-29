@@ -23,6 +23,7 @@ type AppState = 'menu' | 'playing' | 'paused' | 'result';
 
 const STORAGE_BEST = 'onebite.best.v1';
 const STORAGE_SETTINGS = 'onebite.settings.v1';
+const STORAGE_REWARD_SHIELD = 'onebite.reward.shield.v1';
 
 const DESIGN_ASPECT = 9 / 16;
 
@@ -217,6 +218,17 @@ class App {
       localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(this.settings));
     } catch {
       /* ignore */
+    }
+  }
+
+  /** 可选激励奖励：开局前消耗一次已领取的「护胃盾」（仅平台注入的奖励脚本会写入） */
+  private consumeRewardShield(): boolean {
+    try {
+      if (!localStorage.getItem(STORAGE_REWARD_SHIELD)) return false;
+      localStorage.removeItem(STORAGE_REWARD_SHIELD);
+      return true;
+    } catch {
+      return false;
     }
   }
 
@@ -472,6 +484,12 @@ class App {
     void this.audio.resume();
     void this.enterImmersive();
     this.sim = new GameSim();
+    if (this.consumeRewardShield()) {
+      this.sim.bird.shield = 1;
+      window.setTimeout(() => {
+        if (this.state === 'playing') this.ui.floatText(this.stageW / 2, this.stageH * 0.32, '护胃盾生效！', 'gold');
+      }, 500);
+    }
     this.state = 'playing';
     this.endAnimTime = 0;
     this.ui.resetHud();
