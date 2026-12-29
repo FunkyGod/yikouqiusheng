@@ -127,3 +127,8 @@
 - 新包 `yikouqiusheng-h5.zip` 5,436,404 B（sha256 `c91296c6da05ad44c170d579c612d75d77020e4a94e1686d3be5aa4531ff0871`，165 文件），已上传并绑定；草稿 `V-20261229` 方向回读 `screen_orientation=1`，`miniapp_ad_enabled` 回读 `true`。
 - `development integrate ads --check`：`config.ads.status=active`、`selected_space_id=1065042`（竖屏广告位；横屏位 1065044）。`precheck-review`：`preaudit_status=passed`、`blockers=[]`。`submit-review`：`audit_id=1639198`、`version_id=1639198`、`status=reviewing`。
 - 线上仍为 `V-20261226`（online，无广告开关/无广告代码）；**新版本审核中，尚未上线，不宣称已产生广告收益**。
+
+
+### 2026-12-30 07:35（北京时间）回查
+
+- 《一口求生》TapTap 开发者平台 V-20261229（audit 1639198，含激励视频广告）已上线；小红书已发布；抖音仍已投稿；站点正常。
